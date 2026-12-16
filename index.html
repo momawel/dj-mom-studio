@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="am" data-lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJ MOM STUDIO | ዲጄ ሞም ስቱድዮ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #171310;
+    --surface: #211a15;
+    --surface-2: #2a2119;
+    --gold: #d4a24c;
+    --gold-soft: #e8c37e;
+    --wine: #8a2c3f;
+    --green: #34715a;
+    --cream: #f4ead4;
+    --muted: #b9a98d;
+    --line: rgba(244,234,212,0.12);
+    --radius: 2px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Jost', 'Noto Sans Ethiopic', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  html[lang="am"] body{ font-family:'Noto Sans Ethiopic', 'Jost', sans-serif; }
+
+  h1,h2,h3{
+    font-family:'Fraunces','Noto Sans Ethiopic',serif;
+    font-weight:600;
+    letter-spacing:0.01em;
+    color:var(--cream);
+  }
+
+  /* ---------- language toggling ---------- */
+  .am, .en{ }
+  html[data-lang="am"] .en{ display:none !important; }
+  html[data-lang="en"] .am{ display:none !important; }
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  section{position:relative;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- tibeb woven divider (signature element) ---------- */
+  .tibeb{
+    height:14px;
+    width:100%;
+    background:
+      repeating-linear-gradient(45deg,
+        var(--wine) 0 6px,
+        transparent 6px 12px),
+      repeating-linear-gradient(-45deg,
+        var(--green) 0 6px,
+        transparent 6px 12px),
+      var(--gold);
+    background-blend-mode:normal;
+    opacity:0.9;
+  }
+  .tibeb.thin{height:7px;}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(23,19,16,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:1120px; margin:0 auto;
+    gap:16px;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand-mark{
+    width:44px; height:44px; border-radius:50%;
+    background:conic-gradient(from 45deg, var(--gold), var(--wine), var(--green), var(--gold));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; font-size:16px; color:var(--bg);
+    flex-shrink:0;
+  }
+  .brand-text .en{ font-family:'Fraunces',serif; font-size:17px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;}
+  .brand-text .am{ font-size:17px; font-weight:600;}
+  .brand-text .sub{ font-size:11px; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase;}
+
+  nav.links{display:flex; gap:28px; font-size:14.5px;}
+  nav.links a{color:var(--muted); transition:color .2s;}
+  nav.links a:hover{color:var(--gold-soft);}
+
+  .header-actions{display:flex; align-items:center; gap:12px;}
+  .lang-btn{
+    border:1px solid var(--line); background:transparent; color:var(--cream);
+    font-size:13px; padding:8px 14px; border-radius:20px; cursor:pointer;
+    font-family:'Jost',sans-serif; letter-spacing:0.03em;
+    transition:border-color .2s, color .2s;
+  }
+  .lang-btn:hover{border-color:var(--gold); color:var(--gold-soft);}
+  .btn-cta{
+    background:var(--gold); color:#231a10; padding:9px 20px; border-radius:20px;
+    font-size:14px; font-weight:600; white-space:nowrap;
+  }
+  .btn-cta:hover{background:var(--gold-soft);}
+
+  @media (max-width:820px){
+    nav.links{display:none;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:88px 0 70px;
+    position:relative;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(138,44,63,0.35), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(52,113,90,0.28), transparent 60%);
+  }
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--gold-soft); margin-bottom:22px;
+  }
+  .hero-eyebrow::before{content:''; width:26px; height:1px; background:var(--gold-soft);}
+  .hero h1{
+    font-size:clamp(34px, 5.4vw, 60px);
+    line-height:1.12;
+    max-width:820px;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--gold-soft);
+  }
+  .hero-logo-row{
+    display:flex; align-items:center; gap:26px; flex-wrap:wrap;
+    margin-bottom:26px;
+  }
+  .hero-logo-mark{
+    width:140px; height:140px; border-radius:50%; flex-shrink:0;
+    background:conic-gradient(from 45deg, var(--gold), var(--wine), var(--green), var(--gold));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; font-size:34px; color:var(--bg);
+    box-shadow:0 18px 40px -14px rgba(212,162,76,0.5);
+  }
+  .hero-logo-text .line-1{
+    font-family:'Fraunces',serif; font-weight:600; font-size:clamp(24px,4vw,38px);
+    color:var(--cream); line-height:1.25;
+  }
+  .hero-logo-text .line-2{
+    font-family:'Noto Sans Ethiopic','Fraunces',serif; font-weight:600; font-size:clamp(22px,3.6vw,34px);
+    color:var(--gold-soft); line-height:1.3; margin-top:4px;
+  }
+  @media (max-width:520px){
+    .hero-logo-mark{width:104px; height:104px; font-size:26px;}
+  }
+
+  .hero p.lead{
+    font-size:17.5px; color:var(--muted); max-width:600px; margin-bottom:34px;
+  }
+  .hero-actions{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:56px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:14px 26px; border-radius:30px;
+    font-size:15px; font-weight:600; letter-spacing:0.01em;
+    transition:transform .15s ease, box-shadow .15s ease;
+    border:1px solid transparent;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--gold); color:#231a10;}
+  .btn-primary:hover{box-shadow:0 10px 24px -8px rgba(212,162,76,0.55);}
+  .btn-outline{border-color:var(--line); color:var(--cream);}
+  .btn-outline:hover{border-color:var(--gold-soft); color:var(--gold-soft);}
+
+  .hero-stats{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:1px; background:var(--line);
+    border:1px solid var(--line);
+    max-width:640px;
+  }
+  .hero-stats div{
+    background:var(--bg); padding:20px 18px;
+  }
+  .hero-stats .num{font-family:'Fraunces',serif; font-size:26px; color:var(--gold-soft); display:block; margin-bottom:4px;}
+  .hero-stats .label{font-size:12.5px; color:var(--muted); letter-spacing:0.03em;}
+
+  /* ---------- section heading pattern ---------- */
+  .section-head{max-width:640px; margin:0 auto 48px;}
+  .section-head.left{margin:0 0 48px;}
+  .eyebrow{
+    font-size:12px; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--wine); background:rgba(138,44,63,0.15);
+    display:inline-block; padding:5px 12px; border-radius:16px;
+    margin-bottom:16px; border:1px solid rgba(138,44,63,0.4);
+  }
+  .section-head h2{font-size:clamp(26px,3.6vw,38px); margin-bottom:14px;}
+  .section-head p{color:var(--muted); font-size:15.5px;}
+
+  section.pad{padding:86px 0;}
+  section.alt{background:var(--surface);}
+
+  /* ---------- how it works ---------- */
+  .steps{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+    border:1px solid var(--line);
+  }
+  .step{
+    padding:34px 30px; border-right:1px solid var(--line); position:relative;
+  }
+  .step:last-child{border-right:none;}
+  .step .step-tag{
+    font-family:'Fraunces',serif; font-size:34px; color:var(--gold);
+    opacity:0.5; display:block; margin-bottom:14px;
+  }
+  .step h3{font-size:18.5px; margin-bottom:10px;}
+  .step p{color:var(--muted); font-size:14.5px;}
+  @media (max-width:760px){
+    .steps{grid-template-columns:1fr;}
+    .step{border-right:none; border-bottom:1px solid var(--line);}
+    .step:last-child{border-bottom:none;}
+  }
+
+  /* ---------- service cards ---------- */
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  @media (max-width:900px){ .grid-3{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:620px){ .grid-3, .grid-2{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--surface); border:1px solid var(--line);
+    padding:28px 26px; border-radius:var(--radius);
+    transition:border-color .2s, transform .2s;
+  }
+  .card:hover{border-color:var(--gold); transform:translateY(-3px);}
+  .card .icon{
+    width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(212,162,76,0.12); border:1px solid rgba(212,162,76,0.35);
+    margin-bottom:18px; font-size:19px;
+  }
+  .card h3{font-size:17.5px; margin-bottom:10px;}
+  .card p{color:var(--muted); font-size:14.5px;}
+
+  /* free tools band */
+  .tools-band{
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:36px;
+    margin-top:20px;
+  }
+  .tools-list{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:14px 30px;
+  }
+  @media (max-width:700px){ .tools-list{grid-template-columns:1fr;} }
+  .tools-list li{
+    list-style:none; display:flex; gap:12px; align-items:flex-start;
+    font-size:14.5px; color:var(--cream); padding:10px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .tools-list li .dot{
+    width:7px; height:7px; border-radius:50%; background:var(--gold);
+    margin-top:8px; flex-shrink:0;
+  }
+  .tools-list li span.txt{color:var(--muted); font-size:13.5px; display:block; margin-top:3px;}
+
+  /* ---------- instruments band ---------- */
+  .instr-scroll{
+    display:flex; gap:16px; overflow-x:auto; padding-bottom:10px;
+    scrollbar-width:thin;
+  }
+  .instr-chip{
+    flex:0 0 auto; background:var(--surface); border:1px solid var(--line);
+    padding:16px 22px; border-radius:24px; font-size:14.5px; white-space:nowrap;
+  }
+
+  /* ---------- why us ---------- */
+  .why-row{display:flex; gap:60px; align-items:flex-start; flex-wrap:wrap;}
+  .why-list{flex:1 1 320px;}
+  .why-item{display:flex; gap:16px; padding:18px 0; border-bottom:1px solid var(--line);}
+  .why-item:last-child{border-bottom:none;}
+  .why-item .num{font-family:'Fraunces',serif; color:var(--gold); font-size:20px; width:34px; flex-shrink:0;}
+  .why-item h4{font-size:16px; margin-bottom:6px;}
+  .why-item p{color:var(--muted); font-size:14px;}
+  .why-visual{
+    flex:1 1 280px; min-width:260px;
+    background:linear-gradient(160deg, var(--wine), var(--bg) 60%);
+    border-radius:6px; padding:40px 30px; min-height:340px;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    border:1px solid var(--line);
+  }
+  .why-visual .quote-mark{font-family:'Fraunces',serif; font-size:60px; color:var(--gold-soft); opacity:0.6; line-height:0.6; margin-bottom:14px;}
+  .why-visual p{font-family:'Fraunces',serif; font-size:19px; font-style:italic; color:var(--cream); margin-bottom:16px;}
+  .why-visual .cite{font-size:13px; color:var(--gold-soft); letter-spacing:0.05em; text-transform:uppercase;}
+
+  /* ---------- contact ---------- */
+  /* ---------- order form ---------- */
+  .order-form{
+    max-width:720px; margin:0 auto;
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:6px; padding:36px;
+    display:flex; flex-direction:column; gap:22px;
+  }
+  .order-form .form-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:18px;
+  }
+  @media (max-width:600px){ .order-form .form-row{grid-template-columns:1fr;} }
+  .order-form label{
+    display:flex; flex-direction:column; gap:8px;
+    font-size:13.5px; color:var(--muted); letter-spacing:0.02em;
+  }
+  .order-form label.full{width:100%;}
+  .order-form input[type="text"],
+  .order-form select,
+  .order-form textarea{
+    background:var(--surface-2); border:1px solid var(--line); color:var(--cream);
+    padding:12px 14px; border-radius:4px; font-family:inherit; font-size:15px;
+    resize:vertical;
+  }
+  .order-form input[type="text"]:focus,
+  .order-form select:focus,
+  .order-form textarea:focus{
+    outline:none; border-color:var(--gold);
+  }
+  .instr-check-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+  }
+  @media (max-width:600px){ .instr-check-grid{grid-template-columns:repeat(2,1fr);} }
+  .chk{
+    flex-direction:row !important; align-items:center; gap:9px !important;
+    background:var(--surface-2); border:1px solid var(--line); border-radius:20px;
+    padding:9px 14px; cursor:pointer; font-size:13.5px; color:var(--cream);
+    transition:border-color .2s;
+  }
+  .chk:has(input:checked){ border-color:var(--gold); background:rgba(212,162,76,0.12); }
+  .chk input{ accent-color:var(--gold); width:15px; height:15px; flex-shrink:0; }
+  .full-btn{ width:100%; justify-content:center; border:none; cursor:pointer; }
+  .form-note{ font-size:12.5px; color:var(--muted); text-align:center; }
+
+  .contact-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px;}
+  @media (max-width:820px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-card{
+    background:var(--surface); border:1px solid var(--line); padding:34px;
+    border-radius:4px;
+  }
+  .contact-method{
+    display:flex; align-items:center; gap:16px; padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .contact-method:last-child{border-bottom:none;}
+  .contact-method .icon{
+    width:44px; height:44px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:19px; background:rgba(52,113,90,0.15); border:1px solid rgba(52,113,90,0.4);
+  }
+  .contact-method .meta .label{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;}
+  .contact-method .meta a, .contact-method .meta div.val{font-size:15.5px; color:var(--cream); font-weight:500; direction:ltr; display:inline-block;}
+  .contact-method .meta a:hover{color:var(--gold-soft);}
+
+  .order-panel{
+    background:linear-gradient(160deg, var(--green), var(--bg) 75%);
+    border:1px solid var(--line); border-radius:4px; padding:34px;
+    display:flex; flex-direction:column; gap:18px;
+  }
+  .order-panel h3{font-size:20px;}
+  .order-panel p{color:var(--cream); opacity:0.85; font-size:14.5px;}
+  .order-panel .btn{justify-content:center;}
+
+  /* ---------- footer ---------- */
+  footer{padding:50px 0 30px; border-top:1px solid var(--line);}
+  .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; align-items:center;}
+  .foot-brand{display:flex; align-items:center; gap:10px; font-size:14px; color:var(--muted);}
+  .foot-legal{font-size:12.5px; color:var(--muted); text-align:center; margin-top:28px; letter-spacing:0.02em;}
+  .foot-links{display:flex; gap:22px; font-size:14px;}
+  .foot-links a{color:var(--muted);}
+  .foot-links a:hover{color:var(--gold-soft);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-row">
+    <div class="brand">
+      <div class="brand-mark">DMS</div>
+      <div class="brand-text">
+        <div class="am">ዲጄ ሞም ስቱድዮ</div>
+        <div class="en">DJ Mom Studio</div>
+        <div class="sub am">ዲሞስ</div>
+        <div class="sub en">DMS &mdash; Music &amp; Media Studio</div>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="#services"><span class="am">አገልግሎቶች</span><span class="en">Services</span></a>
+      <a href="#tools"><span class="am">ነጻ መሳሪያዎች</span><span class="en">Free Tools</span></a>
+      <a href="#order"><span class="am">ትዕዛዝ ላክ</span><span class="en">Order</span></a>
+      <a href="#why"><span class="am">ለምን እኛን</span><span class="en">Why Us</span></a>
+      <a href="#contact"><span class="am">አግኙን</span><span class="en">Contact</span></a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-btn" id="langToggle">EN / አማ</button>
+      <a class="btn-cta" href="https://wa.me/251908824457" target="_blank" rel="noopener">
+        <span class="am">አዘዝ</span><span class="en">Order Now</span>
+      </a>
+    </div>
+  </div>
+  <div class="tibeb thin"></div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-eyebrow">
+        <span class="am">በህግ የተፈቀደለት የሙዚቃ ስቱድዮ</span>
+        <span class="en">Licensed Music &amp; Media Studio</span>
+      </div>
+      <div class="hero-logo-row">
+        <div class="hero-logo-mark">DMS</div>
+        <div class="hero-logo-text">
+          <div class="line-1">🎶 Dj Mom Studio 🎶</div>
+          <div class="line-2">🎶 ዲጄ ሞም ስቱድዮ 🎶</div>
+        </div>
+      </div>
+      <p class="lead">
+        <span class="am">ለተከበራችሁ እና ለተወደዳችሁ ደንበኞቻችን ሙዚቃ ለማሰራት ከፈለጋችሁ 👉 በ DJ MOM STUDIO (DMS) ዲጄ ሞም ስቱድዮ አገልግሎት እንሰጣለን። ለሰርግ፣ ለግብዣ፣ ለልደት፣ ለፈቅረኞቻችሁ ሙዚቃ ለመጋበዝና ለተለያዩ ዝግጅቶች ሙዚቃ ለማሰራት ከፈለጋችሁ እታች ያለውን የቴሌግራም ና የዋትሳፕ አድራሻችንን በመጠቀም የምትፈልጉትን ግጥም ላኩልን። ምሳሌ 👉 የፍቅረኛችሁ ስም፣ አዲስ የምትሞሽሩ ሰርገኞችን ስም፣ በልጆቻችሁ ስም፣ በሚስቶቻችሁ ስም፣ በሃገር ፍቅር ስም የያዘ ግጥም ፅፋችሁ በቴሌግራምና በዋትሳፕ ላኩልን &mdash; እኛም ግጥማችሁን ተቀብለን እጅግ ምርጥ ሙዚቃ ሰርተን እናቀርብላችኋለን።</span>
+        <span class="en">Dear valued customers &mdash; if you'd like a song made for you, DJ Mom Studio (DMS) is here to help. Whether it's for a wedding, an engagement party, a birthday, a song dedicated to someone you love, or any other celebration, simply send us your lyrics through the Telegram or WhatsApp address below. For example: the name of your loved one, the names of a newly married couple, your children's names, your wife's name, or lyrics dedicated to your love of country. Write it down and send it to us &mdash; we'll take your words and turn them into an outstanding, original song for you. &mdash; Dj Mom Studio (DMS)</span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://t.me/251960671217" target="_blank" rel="noopener">
+          <span class="am">✉️ ግጥም በቴሌግራም ላክ</span><span class="en">✉️ Send Lyrics on Telegram</span>
+        </a>
+        <a class="btn btn-outline" href="#services">
+          <span class="am">አገልግሎቶቻችንን ይመልከቱ</span><span class="en">See our services</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="num">100%</span><span class="label am">ልዩ የተበጀ ግጥም</span><span class="label en">Personalized lyrics</span></div>
+        <div><span class="num">2</span><span class="label am">ስልክ መስመሮች</span><span class="label en">Direct phone lines</span></div>
+        <div><span class="num">24/7</span><span class="label am">የትዕዛዝ ተቀባይነት</span><span class="label en">Orders accepted</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tibeb"></div>
+
+  <!-- HOW IT WORKS -->
+  <section class="pad">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow am">አሰራር</span><span class="eyebrow en">How it works</span>
+        <h2><span class="am">ከግጥም እስከ ሙሉ ሙዚቃ በሶስት ደረጃ</span><span class="en">From lyrics to finished song, in three steps</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-tag">01</span>
+          <h3><span class="am">ግጥም ጻፉ</span><span class="en">Write your lyrics</span></h3>
+          <p><span class="am">የምትፈልጉትን ግጥም ጻፉ &mdash; የፍቅረኛችሁን፣ የሙሽሮችን፣ የልጆቻችሁን ወይም የሚስቶቻችሁን ስም አካትቱ።</span>
+             <span class="en">Write the words you want &mdash; include the names of a partner, newlyweds, children, or anyone the song is for.</span></p>
+        </div>
+        <div class="step">
+          <span class="step-tag">02</span>
+          <h3><span class="am">በቴሌግራም/ዋትሳፕ ላኩ</span><span class="en">Send it to us</span></h3>
+          <p><span class="am">ግጥማችሁን በቴሌግራም ወይም በዋትሳፕ ወደ ስቱድዮአችን ላኩ።</span>
+             <span class="en">Message your lyrics to our Telegram or WhatsApp line below.</span></p>
+        </div>
+        <div class="step">
+          <span class="step-tag">03</span>
+          <h3><span class="am">ሙዚቃችሁን ተቀበሉ</span><span class="en">Receive your song</span></h3>
+          <p><span class="am">ስቱድዮአችን ግጥማችሁን ወስዶ ምርጥ ሙዚቃ ሰርቶ ያደርስላችኋል።</span>
+             <span class="en">Our studio produces a finished, original track and delivers it to you.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="pad alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow am">አገልግሎት</span><span class="eyebrow en">Services</span>
+        <h2><span class="am">ለእያንዳንዱ ልዩ ቀን የሚሆን ሙዚቃ</span><span class="en">Music for every occasion</span></h2>
+        <p><span class="am">ለሰርግ፣ ለእጮኝነት፣ ለልደት እና ለማንኛውም ዝግጅት ልዩ ሙዚቃ እናዘጋጃለን።</span>
+           <span class="en">We produce original tracks for weddings, engagements, birthdays and every kind of celebration.</span></p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">🎵</div>
+          <h3><span class="am">ልዩ የተበጀ ሙዚቃ</span><span class="en">Custom Song Production</span></h3>
+          <p><span class="am">ግጥማችሁን ወስደን ስም ተኮር ልዩ ሙዚቃ እንሰራለን።</span>
+             <span class="en">We take your lyrics and produce a fully personalized track built around your names and story.</span></p>
+        </div>
+        <div class="card">
+          <div class="icon">💍</div>
+          <h3><span class="am">የሰርግ እና የእጮኝነት ሙዚቃ</span><span class="en">Wedding &amp; Engagement Music</span></h3>
+          <p><span class="am">ለሙሽራና ሙሽሪት ስም የተዘጋጀ ልዩ የሰርግ ዜማ።</span>
+             <span class="en">A signature wedding tune written around the names of the bride and groom.</span></p>
+        </div>
+        <div class="card">
+          <div class="icon">🎬</div>
+          <h3><span class="am">የቪድዮ ስራ</span><span class="en">Video Production</span></h3>
+          <p><span class="am">ከሙዚቃችሁ ጋር የሚሄድ ቪድዮ እናዘጋጃለን።</span>
+             <span class="en">We can pair your finished song with a matching video.</span></p>
+        </div>
+        <div class="card">
+          <div class="icon">🎧</div>
+          <h3><span class="am">ደረቅ ሙዚቃ ማጫወቻ</span><span class="en">Full Music Library</span></h3>
+          <p><span class="am">ሙሉ የደረቅ ሙዚቃ እና ቪድዮ ማጫወቻ ስብስብ።</span>
+             <span class="en">A complete audio and video playback collection to explore.</span></p>
+        </div>
+        <div class="card">
+          <div class="icon">🎙️</div>
+          <h3><span class="am">የድምፅ ቀያሪ</span><span class="en">Voice &amp; Vocal Styling</span></h3>
+          <p><span class="am">የተለያዩ ድምፆችን በመጠቀም የልዩ ሙዚቃ ስሜት እንፈጥራለን።</span>
+             <span class="en">A range of vocal styles and voicings to shape the feel of your track.</span></p>
+        </div>
+        <div class="card">
+          <div class="icon">🗂️</div>
+          <h3><span class="am">ቢዝነስ ትዕዛዝ አያያዝ</span><span class="en">Order Management</span></h3>
+          <p><span class="am">ደንበኞች የፈለጉትን አይነት መርጠው ትዕዛዛቸውን የሚልኩበት ስርዓት።</span>
+             <span class="en">A simple system for clients to choose exactly what they want and place an order.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE TOOLS -->
+  <section id="tools" class="pad">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow am">ነጻ ግብዓቶች</span><span class="eyebrow en">Free Resources</span>
+        <h2><span class="am">ስቱድዮአችን የያዘው ነጻ ማዘክር</span><span class="en">What our studio hub includes</span></h2>
+        <p><span class="am">ከትዕዛዝ ስራ በተጨማሪ ደንበኞቻችን የሚጠቀሙበት ነጻ ይዘት እና መገልገያዎች።</span>
+           <span class="en">Beyond custom orders, here's the free content and tools our clients get access to.</span></p>
+      </div>
+      <div class="tools-band">
+        <ul class="tools-list">
+          <li><span class="dot"></span><div>
+            <span class="am">ሙሉ የኢትዮጵያ ዘፋኞች ሙዚቃ</span><span class="en">Full Ethiopian artist catalogue</span>
+            <span class="txt am">ማንኛውንም ኢትዮጵያዊ ሙዚቃ ፈልጎ ማዳመጥ እና ማውረድ።</span>
+            <span class="txt en">Browse and download tracks from Ethiopian artists.</span>
+          </div></li>
+          <li><span class="dot"></span><div>
+            <span class="am">የትግርኛ ሙዚቃ ስብስብ</span><span class="en">Tigrigna music collection</span>
+            <span class="txt am">ሙሉ የትግርኛ ዘፋኞች ስራዎች የተካተተ።</span>
+            <span class="txt en">A complete collection of Tigrigna artists' work.</span>
+          </div></li>
+          <li><span class="dot"></span><div>
+            <span class="am">የራስህ ግጥም ሙዚቃ መፍጠሪያ</span><span class="en">Write-your-own-lyrics creator</span>
+            <span class="txt am">የራስህን ግጥም በታዋቂ ዜማዎች ላይ አድርገህ አዲስ ሙዚቃ የምትፈጥርበት።</span>
+            <span class="txt en">Set your own words to familiar melodies to shape a new song.</span>
+          </div></li>
+          <li><span class="dot"></span><div>
+            <span class="am">የቪድዮ መፍጠሪያ</span><span class="en">Video creation tool</span>
+            <span class="txt am">ከሙዚቃህ ጋር የሚሄድ ቪድዮ መስራት እና ማውረድ።</span>
+            <span class="txt en">Build and download a video to match your track.</span>
+          </div></li>
+          <li><span class="dot"></span><div>
+            <span class="am">የድምፅ ቮይስ መቀያየሪያ</span><span class="en">Voice-style switcher</span>
+            <span class="txt am">የተለያዩ ድምፆችን በመሞከር ለሙዚቃህ የሚስማማውን መምረጥ።</span>
+            <span class="txt en">Try different vocal styles to find the right fit for your track.</span>
+          </div></li>
+          <li><span class="dot"></span><div>
+            <span class="am">ደህንነትና ማህደር</span><span class="en">Storage &amp; security</span>
+            <span class="txt am">ያወረድካቸው ስራዎች በፎልደር ተደራጅተው የሚቀመጡበት፣ ደህንነቱ የተጠበቀ ሲስተም።</span>
+            <span class="txt en">Downloaded work is organized into folders, with account security settings.</span>
+          </div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUMENTS -->
+  <section class="pad alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow am">የሙዚቃ መሳሪያዎች</span><span class="eyebrow en">Instrumentation</span>
+        <h2><span class="am">ከባህላዊ እስከ ዘመናዊ የሙዚቃ መሳሪያዎች</span><span class="en">From traditional to contemporary instrumentation</span></h2>
+      </div>
+      <div class="instr-scroll">
+        <div class="instr-chip">🎻 <span class="am">መሲንቆ</span><span class="en">Masinko</span></div>
+        <div class="instr-chip">🪕 <span class="am">ክራር</span><span class="en">Krar</span></div>
+        <div class="instr-chip">🎷 <span class="am">ዘመናዊ ሙዚቃ መሳሪያዎች</span><span class="en">Modern instruments</span></div>
+        <div class="instr-chip">🥁 <span class="am">የትግርኛ ጓይላ</span><span class="en">Tigrigna Guayla percussion</span></div>
+        <div class="instr-chip">🎸 <span class="am">ባህላዊ ስብስብ</span><span class="en">Traditional ensemble</span></div>
+        <div class="instr-chip">🌍 <span class="am">የአፍሪካ የሙዚቃ መሳሪያ</span><span class="en">African instruments</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER FORM: submit lyrics + choose instruments -->
+  <section id="order" class="pad alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow am">ትዕዛዝ ይላኩ</span><span class="eyebrow en">Place an order</span>
+        <h2><span class="am">ግጥምህን ጻፍ፣ የሙዚቃ መሳሪያ ምረጥ፣ በአንድ ጠቅታ ላክ</span><span class="en">Write your lyrics, choose your instruments, send in one tap</span></h2>
+        <p><span class="am">ይህን ቅጽ ሞልተህ ስትልክ፣ ሙሉ መረጃህ ወደ ዋትሳፕ ተዘጋጅቶ ይላካል &mdash; እኛም ተቀብለን ሙዚቃህን እንሰራለን።</span>
+           <span class="en">Fill this out and your details are sent straight to our WhatsApp, ready for us to start producing your song.</span></p>
+      </div>
+
+      <form id="orderForm" class="order-form">
+        <div class="form-row">
+          <label>
+            <span class="am">ሙሉ ስም</span><span class="en">Full name</span>
+            <input type="text" id="ofName" required placeholder="ለምሳሌ: አበበ ከበደ / e.g. Abebe Kebede">
+          </label>
+          <label>
+            <span class="am">ዝግጅት አይነት</span><span class="en">Occasion</span>
+            <select id="ofOccasion">
+              <option value="ሰርግ / Wedding">🎊 ሰርግ / Wedding</option>
+              <option value="እጮኝነት / Engagement">💍 እጮኝነት / Engagement</option>
+              <option value="ልደት / Birthday">🎂 ልደት / Birthday</option>
+              <option value="ለፍቅረኛ / For a loved one">❤️ ለፍቅረኛ / For a loved one</option>
+              <option value="ሌላ / Other">🎉 ሌላ / Other</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="full">
+          <span class="am">የሙዚቃ መሳሪያ ምረጥ (አንድ ወይም ከዚያ በላይ)</span><span class="en">Choose instrument(s) &mdash; select one or more</span>
+          <div class="instr-check-grid">
+            <label class="chk"><input type="checkbox" value="መሲንቆ / Masinko"> <span>🎻 <span class="am">መሲንቆ</span><span class="en">Masinko</span></span></label>
+            <label class="chk"><input type="checkbox" value="ክራር / Krar"> <span>🪕 <span class="am">ክራር</span><span class="en">Krar</span></span></label>
+            <label class="chk"><input type="checkbox" value="ዘመናዊ / Modern"> <span>🎷 <span class="am">ዘመናዊ</span><span class="en">Modern</span></span></label>
+            <label class="chk"><input type="checkbox" value="ጓይላ / Guayla"> <span>🥁 <span class="am">ጓይላ</span><span class="en">Guayla</span></span></label>
+            <label class="chk"><input type="checkbox" value="ባህላዊ ስብስብ / Traditional ensemble"> <span>🎸 <span class="am">ባህላዊ ስብስብ</span><span class="en">Traditional ensemble</span></span></label>
+            <label class="chk"><input type="checkbox" value="የአፍሪካ / African"> <span>🌍 <span class="am">የአፍሪካ</span><span class="en">African</span></span></label>
+          </div>
+        </label>
+
+        <label class="full">
+          <span class="am">ግጥምህን እዚህ ጻፍ (ስሞችን አካትት)</span><span class="en">Write your lyrics here (include the names)</span>
+          <textarea id="ofLyrics" rows="6" required placeholder="ለምሳሌ: የፍቅረኛዬ ስም... / e.g. include your loved one's name here..."></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-primary full-btn">
+          <span class="am">🟢 ግጥሜን በዋትሳፕ ላክ</span><span class="en">🟢 Send my lyrics on WhatsApp</span>
+        </button>
+        <p class="form-note">
+          <span class="am">ይህን ስትጫኑ ዋትሳፕ ተከፍቶ መልእክቱ ተዘጋጅቶ ይታያችኋል &mdash; መላክ ብቻ ይቀራችኋል።</span>
+          <span class="en">This opens WhatsApp with your message ready &mdash; just hit send.</span>
+        </p>
+      </form>
+    </div>
+  </section>
+  <section id="why" class="pad">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow am">ለምን እኛን ይምረጡ</span><span class="eyebrow en">Why choose us</span>
+        <h2><span class="am">ልምድ ያለው፣ በህግ የተመዘገበ ስቱድዮ</span><span class="en">An experienced, licensed studio</span></h2>
+      </div>
+      <div class="why-row">
+        <div class="why-list">
+          <div class="why-item">
+            <span class="num">01</span>
+            <div>
+              <h4><span class="am">ግላዊ ትኩረት</span><span class="en">Personal attention</span></h4>
+              <p><span class="am">እያንዳንዱ ሙዚቃ ለያንዳንዱ ደንበኛ ስም እና ታሪክ ተብሎ በተለየ ሁኔታ ይሰራል።</span>
+                 <span class="en">Every track is written around one client's names and story &mdash; nothing off the shelf.</span></p>
+            </div>
+          </div>
+          <div class="why-item">
+            <span class="num">02</span>
+            <div>
+              <h4><span class="am">ቀላል የትዕዛዝ ሂደት</span><span class="en">A simple ordering process</span></h4>
+              <p><span class="am">ግጥም ብቻ በቴሌግራም ወይም ዋትሳፕ በመላክ ትዕዛዝ መስጠት ይቻላል።</span>
+                 <span class="en">Send your lyrics on Telegram or WhatsApp and your order is in.</span></p>
+            </div>
+          </div>
+          <div class="why-item">
+            <span class="num">03</span>
+            <div>
+              <h4><span class="am">በህግ የተፈቀደ</span><span class="en">Fully licensed</span></h4>
+              <p><span class="am">DJ MOM STUDIO (DMS) በህግ የተመዘገበና የተፈቀደለት ስቱድዮ ነው።</span>
+                 <span class="en">DJ Mom Studio (DMS) operates as a licensed music studio.</span></p>
+            </div>
+          </div>
+          <div class="why-item">
+            <span class="num">04</span>
+            <div>
+              <h4><span class="am">ሰፊ ማህደር</span><span class="en">A rich content library</span></h4>
+              <p><span class="am">ኢትዮጵያዊ እና ትግርኛ ሙዚቃዎችን፣ ባህላዊ የሙዚቃ መሳሪያዎችን ያካተተ።</span>
+                 <span class="en">Ethiopian and Tigrigna music, plus traditional instrumentation, all in one place.</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="why-visual">
+          <div class="quote-mark">&ldquo;</div>
+          <p class="am">የፍቅራችሁን ስም የያዘ ሙዚቃ ከልብ የተሰራ ስጦታ ነው።</p>
+          <p class="en">A song carrying the name of someone you love is a gift straight from the heart.</p>
+          <div class="cite">DJ MOM STUDIO &mdash; DMS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tibeb"></div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="pad alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow am">አግኙን</span><span class="eyebrow en">Contact</span>
+        <h2><span class="am">ግጥማችሁን ላኩና ትዕዛዝ ስጡ</span><span class="en">Send your lyrics and place your order</span></h2>
+        <p><span class="am">ከታች ባሉት አማራጮች በቀጥታ ልናገኘን እንችላለን።</span>
+           <span class="en">Reach us directly through any of the options below.</span></p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-method">
+            <div class="icon">📞</div>
+            <div class="meta">
+              <div class="label am">ስልክ</div><div class="label en">Phone</div>
+              <a href="tel:+251908824457">+251 90 882 4457</a>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="icon">📞</div>
+            <div class="meta">
+              <div class="label am">ስልክ</div><div class="label en">Phone</div>
+              <a href="tel:+251960671217">+251 96 067 1217</a>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="icon">🔗</div>
+            <div class="meta">
+              <div class="label">Telegram</div>
+              <a href="https://t.me/251960671217" target="_blank" rel="noopener">t.me/251960671217</a>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="icon">🟢</div>
+            <div class="meta">
+              <div class="label">WhatsApp</div>
+              <a href="https://wa.me/251908824457" target="_blank" rel="noopener">+251 90 882 4457</a>
+            </div>
+          </div>
+          <div class="contact-method">
+            <div class="icon">✉️</div>
+            <div class="meta">
+              <div class="label am">ኢሜይል</div><div class="label en">Email</div>
+              <a href="mailto:mawel0009@gmail.com">mawel0009@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-panel">
+          <h3><span class="am">ትዕዛዝ ለመስጠት ዝግጁ ናችሁ?</span><span class="en">Ready to place an order?</span></h3>
+          <p><span class="am">የፍቅረኛችሁን፣ የሙሽሮችን ወይም የልጆቻችሁን ስም የያዘ ግጥም ጻፉና በአንድ ጠቅታ ላኩልን።</span>
+             <span class="en">Write down the names you want included, then send it to us with one tap.</span></p>
+          <a class="btn btn-primary" href="https://wa.me/251908824457" target="_blank" rel="noopener">
+            <span class="am">🟢 በዋትሳፕ ላክ</span><span class="en">🟢 Message on WhatsApp</span>
+          </a>
+          <a class="btn btn-outline" href="https://t.me/251960671217" target="_blank" rel="noopener">
+            <span class="am">🔗 በቴሌግራም ላክ</span><span class="en">🔗 Message on Telegram</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="tibeb thin"></div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-brand">
+        <div class="brand-mark" style="width:32px;height:32px;font-size:11px;">DMS</div>
+        <span class="am">ዲጄ ሞም ስቱድዮ &copy; 2026</span>
+        <span class="en">DJ Mom Studio &copy; 2026</span>
+      </div>
+      <div class="foot-links">
+        <a href="#services"><span class="am">አገልግሎት</span><span class="en">Services</span></a>
+        <a href="#tools"><span class="am">ነጻ መሳሪያዎች</span><span class="en">Free Tools</span></a>
+        <a href="#contact"><span class="am">አግኙን</span><span class="en">Contact</span></a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span class="am">DJ MOM STUDIO (DMS) በህግ የተፈቀደለት የሙዚቃ ስቱድዮ ነው።</span>
+      <span class="en">DJ Mom Studio (DMS) is a licensed music studio.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const html = document.documentElement;
+  const toggle = document.getElementById('langToggle');
+  toggle.addEventListener('click', () => {
+    const current = html.getAttribute('data-lang');
+    const next = current === 'am' ? 'en' : 'am';
+    html.setAttribute('data-lang', next);
+    html.setAttribute('lang', next);
+  });  const orderForm = document.getElementById('orderForm');
+  if(orderForm){
+    orderForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('ofName').value.trim();
+      const occasion = document.getElementById('ofOccasion').value;
+      const lyrics = document.getElementById('ofLyrics').value.trim();
+      const instruments = Array.from(document.querySelectorAll('.instr-check-grid input:checked')).map(i => i.value);
+      const isAm = html.getAttribute('data-lang') === 'am';
+
+      let msg = '';
+      if(isAm){
+        msg += `🎶 አዲስ ትዕዛዝ - DJ MOM STUDIO 🎶\n\n`;
+        msg += `ስም: ${name}\n`;
+        msg += `ዝግጅት: ${occasion}\n`;
+        msg += `የሙዚቃ መሳሪያ: ${instruments.length ? instruments.join('፣ ') : 'አልተመረጠም'}\n\n`;
+        msg += `ግጥም:\n${lyrics}`;
+      } else {
+        msg += `🎶 New Order - DJ MOM STUDIO 🎶\n\n`;
+        msg += `Name: ${name}\n`;
+        msg += `Occasion: ${occasion}\n`;
+        msg += `Instruments: ${instruments.length ? instruments.join(', ') : 'None selected'}\n\n`;
+        msg += `Lyrics:\n${lyrics}`;
+      }
+
+      const url = `https://wa.me/251908824457?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    });
+  }
+</script>
+
+</body>
+</html>
